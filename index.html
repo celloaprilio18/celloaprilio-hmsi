@@ -1,272 +1,959 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HMSI – Himpunan Mahasiswa Sistem Informasi</title>
-
-<style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:Arial, Helvetica, sans-serif;
-}
-
-body{
-  background:#0b1220;
-  color:#e5e7eb;
-}
-
-/* ===== NAVBAR ===== */
-header{
-  position:sticky;
-  top:0;
-  background:rgba(11,18,32,.95);
-  backdrop-filter:blur(10px);
-  z-index:100;
-}
-
-nav{
-  max-width:1200px;
-  margin:auto;
-  padding:1rem;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:.75rem;
-}
-
-.brand img{
-  width:42px;
-  height:42px;
-}
-
-.logo-svg{
-  width:42px;
-  height:42px;
-}
-
-.brand-text{
-  font-size:.9rem;
-  line-height:1.2;
-}
-
-nav ul{
-  list-style:none;
-  display:flex;
-  gap:1.5rem;
-}
-
-nav a{
-  color:#e5e7eb;
-  text-decoration:none;
-  font-weight:bold;
-}
-
-/* ===== HERO ===== */
-.hero{
-  min-height:90vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  background:
-    radial-gradient(circle at left,#4f46e533,transparent 60%),
-    radial-gradient(circle at right,#ec489933,transparent 60%),
-    linear-gradient(180deg,#0b1220,#020617);
-}
-
-.logo-hero{
-  width:200px;
-  height:200px;
-  border-radius:50%;
-  background:#fff;
-  padding:20px;
-  margin-bottom:2rem;
-}
-
-.hero h1{
-  font-size:3rem;
-  font-weight:800;
-  background:linear-gradient(90deg,#6366f1,#ec4899);
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
-.hero p{
-  margin-top:1rem;
-  font-size:1.1rem;
-  color:#cbd5f5;
-}
-
-/* ===== SECTION ===== */
-section{
-  max-width:1100px;
-  margin:auto;
-  padding:4rem 1rem;
-}
-
-section h2{
-  text-align:center;
-  margin-bottom:2rem;
-  font-size:2rem;
-}
-
-/* ===== BIDANG ===== */
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:1.5rem;
-}
-
-.card{
-  background:#020617;
-  padding:1.5rem;
-  border-radius:16px;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.card:hover{
-  transform:translateY(-6px);
-}
-
-/* ===== MODAL ===== */
-.modal{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.7);
-  display:none;
-  align-items:center;
-  justify-content:center;
-}
-
-.modal.active{
-  display:flex;
-}
-
-.modal-box{
-  background:#020617;
-  padding:2rem;
-  border-radius:16px;
-  width:90%;
-  max-width:500px;
-}
-
-.modal-box button{
-  margin-top:1.5rem;
-  padding:.6rem 1.2rem;
-  border:none;
-  border-radius:8px;
-  cursor:pointer;
-}
-
-/* ===== FOOTER ===== */
-footer{
-  text-align:center;
-  padding:2rem;
-  color:#94a3b8;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<nav>
-  <div class="brand">
-    <svg viewBox="0 0 100 100" class="logo-svg">
-      <circle cx="50" cy="50" r="45" fill="none" stroke="#1e40af" stroke-width="8"/>
-      <text x="50" y="60" font-size="50" font-weight="bold" text-anchor="middle" fill="#fbbf24">H</text>
-    </svg>
-    <div class="brand-text">
-      <strong>HMSI</strong><br>
-      Universitas Sangga Buana YPKP Bandung
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Himpunan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .hero-bg {
+      background: linear-gradient(135deg, #1e0a3c 0%, #2d0f5a 25%, #4c1d95 50%, #5b21b6 75%, #6b21a8 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .grid-pattern {
+      background-image: 
+        linear-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      animation: grid-move 20s linear infinite;
+    }
+    
+    @keyframes grid-move {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+    
+    .glow-box {
+      box-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    .float-slow {
+      animation: float-slow 6s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    
+    .pulse-glow {
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    
+    .nav-glass {
+      background: rgba(30, 10, 60, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+    }
+    
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.5), transparent);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="w-full h-full overflow-auto hero-bg">
+   <div class="grid-pattern"></div><!-- Floating orbs -->
+   <div class="fixed top-20 left-10 w-64 h-64 bg-purple-600 rounded-full opacity-20 blur-3xl pulse-glow"></div>
+   <div class="fixed bottom-32 right-20 w-80 h-80 bg-violet-700 rounded-full opacity-18 blur-3xl pulse-glow" style="animation-delay: 1.5s;"></div>
+   <div class="fixed top-1/2 left-1/3 w-72 h-72 bg-fuchsia-600 rounded-full opacity-15 blur-3xl pulse-glow" style="animation-delay: 3s;"></div>
+   <div class="fixed top-1/3 right-1/4 w-96 h-96 bg-indigo-700 rounded-full opacity-12 blur-3xl pulse-glow" style="animation-delay: 2.5s;"></div><!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50 nav-glass">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-4">
+       <div class="w-12 h-12 flex items-center justify-center"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8UkWKZPaM0utnYOuF2ziU0DeG-KgsTQcQRA&amp;s" alt="Logo HMSI" class="w-full h-full object-cover rounded-full float-slow" style="mix-blend-mode: screen;" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)'; this.alt='Logo unavailable';">
+       </div>
+       <div>
+        <div id="nav-name" class="text-white font-bold text-lg tracking-tight">
+         HMSI
+        </div>
+        <div id="nav-tagline" class="text-indigo-300 text-xs">
+         Universitas Sangga Buana YPKP Bandung
+        </div>
+       </div>
+      </div>
+      <div class="hidden md:flex items-center gap-8"><a href="#tentang" class="text-gray-300 hover:text-white transition-colors">Tentang HMSI</a> <a href="#struktur" class="text-gray-300 hover:text-white transition-colors">Struktur Kepengurusan</a> <a href="#program" class="text-gray-300 hover:text-white transition-colors">Program Kerja</a> <a href="#bidang" class="text-gray-300 hover:text-white transition-colors">Bidang HMSI</a> <a href="#proteksi" class="text-gray-300 hover:text-white transition-colors">PROTEKSI</a>
+      </div>
+     </div>
     </div>
+   </nav><!-- Hero Section -->
+   <section id="home" class="relative min-h-screen flex items-center justify-center px-6 pt-24">
+    <div class="max-w-6xl mx-auto text-center z-10">
+     <div class="mb-8 flex justify-center">
+      <div class="w-48 h-48 flex items-center justify-center"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8UkWKZPaM0utnYOuF2ziU0DeG-KgsTQcQRA&amp;s" alt="Logo HMSI" class="w-full h-full object-cover rounded-full float-slow drop-shadow-2xl" style="mix-blend-mode: screen;" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)'; this.alt='Logo unavailable';">
+      </div>
+     </div>
+     <h1 id="hero-title" class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight"><span class="text-gradient">HIMPUNAN MAHASISWA<br>
+       SISTEM INFORMASI</span></h1>
+     <p id="hero-subtitle" class="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto">Mahasiswa sistem informasi yang kolaboratif dan inovatif</p>
+    </div>
+   </section><!-- About Section -->
+   <section id="tentang" class="relative py-20 px-6">
+    <div class="section-divider mb-16"></div>
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 id="about-title" class="text-4xl md:text-5xl font-black text-white mb-4">Tentang <span class="text-gradient">HMSI</span></h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto rounded-full"></div>
+     </div>
+     <div class="space-y-10"><!-- Foto di atas -->
+      <div class="relative max-w-4xl mx-auto">
+       <div class="w-full bg-gradient-to-br from-indigo-500/20 to-purple-500/20 rounded-2xl glow-box overflow-hidden"><img src="https://lh3.googleusercontent.com/d/1dnSj0xCOscS0qXnvuzIAtHslEtVGMPzr" alt="Foto Keluarga Besar HMSI" class="w-full h-auto object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<div class=\'text-center p-16\'><svg class=\'w-32 h-32 text-indigo-400 mx-auto mb-6\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z\'/></svg><p class=\'text-gray-400 text-lg mb-2\'>Kegiatan &amp; Dokumentasi</p><p class=\'text-gray-500 text-sm\'>HMSI USB YPKP</p></div>';">
+       </div>
+      </div><!-- Teks di bawah -->
+      <div class="max-w-4xl mx-auto">
+       <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl border border-white/10">
+        <p id="about-description" class="text-gray-300 text-base leading-relaxed text-justify">HMSI atau Himpunan Mahasiswa Sistem Informasi Universitas Sangga Buana YPKP adalah organisasi kemahasiswaan yang berfungsi sebagai wadah untuk menampung aspirasi, mengembangkan potensi, dan mempererat solidaritas antar mahasiswa program studi Sistem Informasi.<br><br>
+          Selaras dengan kurikulum perkuliahan yang menggabungkan teknologi dan bisnis, HMSI aktif menyelenggarakan berbagai kegiatan positif seperti seminar pengembangan skill digital, lokakarya teknologi, hingga aksi sosial untuk masyarakat.<br><br>
+          Melalui organisasi ini, mahasiswa tidak hanya belajar teori di kelas, tetapi juga berlatih kepemimpinan dan kerja sama tim guna mencetak lulusan yang berkualitas, berdaya saing global, dan siap menjadi talenta digital masa depan sesuai dengan visi program studi.</p>
+       </div>
+      </div><!-- Visi Misi Section -->
+      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6"><!-- VISI -->
+       <div class="bg-gradient-to-br from-indigo-500/10 to-purple-500/10 backdrop-blur-sm p-6 rounded-2xl border border-indigo-500/30 glow-box">
+        <div class="flex items-center gap-3 mb-4">
+         <div class="w-12 h-12 bg-indigo-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+         </div>
+         <h3 class="text-2xl font-black text-white">VISI HMSI</h3>
+        </div>
+        <p class="text-gray-200 text-sm leading-relaxed">Mewujudkan HMSI sebagai himpunan yang progresif, inklusif dan berdampak nyata bagi mahasiswa, masyarakat, dan masa depan.</p>
+       </div><!-- MISI -->
+       <div class="bg-gradient-to-br from-purple-500/10 to-pink-500/10 backdrop-blur-sm p-6 rounded-2xl border border-purple-500/30 glow-box">
+        <div class="flex items-center gap-3 mb-4">
+         <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+         </div>
+         <h3 class="text-2xl font-black text-white">MISI HMSI</h3>
+        </div>
+        <ol class="space-y-3">
+         <li class="flex gap-2 items-start"><span class="text-purple-400 font-bold text-sm flex-shrink-0">1.</span> <span class="text-gray-200 text-sm leading-relaxed">Meningkatkan kualitas intelektual dan potensi mahasiswa melalui program pengembangan diri dan inovasi teknologi.</span></li>
+         <li class="flex gap-2 items-start"><span class="text-purple-400 font-bold text-sm flex-shrink-0">2.</span> <span class="text-gray-200 text-sm leading-relaxed">Mewujudkan HMSI sebagai wadah yang adaptif, transparan, dan kolaboratif bagi seluruh elemen mahasiswa.</span></li>
+         <li class="flex gap-2 items-start"><span class="text-purple-400 font-bold text-sm flex-shrink-0">3.</span> <span class="text-gray-200 text-sm leading-relaxed">Menghadirkan kontribusi nyata melalui digitalisasi organisasi dan pengabdian berbasis solusi teknologi.</span></li>
+        </ol>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Struktur Kepengurusan Section -->
+   <section id="struktur" class="relative py-20 px-6">
+    <div class="section-divider mb-16"></div>
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-4">Struktur <span class="text-gradient">Kepengurusan Inti</span></h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto rounded-full"></div>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Walikota HMSI -->
+      <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 card-hover text-center">
+       <div class="w-20 h-20 bg-indigo-500/20 rounded-full flex items-center justify-center mx-auto mb-4 glow-box overflow-hidden"><img src="https://lh3.googleusercontent.com/d/1Rp5az8C2WlHNEvRJKzKSAyyJv514bPmE" alt="Hikmat Nuralam" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-10 h-10 text-indigo-400\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z\'/></svg>';">
+       </div>
+       <h3 class="text-lg font-bold text-white mb-1">Walikota HMSI</h3>
+       <p class="text-indigo-300 text-sm font-semibold mb-1">Hikmat Nuralam</p>
+       <p class="text-indigo-200 text-xs mb-3">NPP 1.3.23.04.12</p>
+       <p class="text-gray-400 text-xs leading-relaxed">Mengendalikan kebijakan organisasi, melakukan koordinasi seluruh kegiatan, mengambil keputusan strategis, serta memberikan mandat tugas kepada pengurus untuk menjalankan program kerja HMSI.</p>
+      </div><!-- Wakil Walikota HMSI -->
+      <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 card-hover text-center">
+       <div class="w-20 h-20 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-4 glow-box overflow-hidden"><img src="https://lh3.googleusercontent.com/d/1Hz3EaGGqZXMCwdIEkhFnQ4_cX7SPyvCV" alt="Martcella Putri Risemawan" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-10 h-10 text-purple-400\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z\'/></svg>';">
+       </div>
+       <h3 class="text-lg font-bold text-white mb-1">Wakil Walikota HMSI</h3>
+       <p class="text-purple-300 text-sm font-semibold mb-1">Martcella Putri Risemawan</p>
+       <p class="text-purple-200 text-xs mb-3">NPP 1.3.23.04.02</p>
+       <p class="text-gray-400 text-xs leading-relaxed">Melakukan koordinasi dan mengawasi jalannya kegiatan organisasi, serta menggantikan Walikota HMSI apabila Walikota sedang berhalangan hadir dalam menjalankan tugas dan tanggung jawabnya.</p>
+      </div><!-- Sekretaris Umum -->
+      <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 card-hover text-center">
+       <div class="w-20 h-20 bg-pink-500/20 rounded-full flex items-center justify-center mx-auto mb-4 glow-box overflow-hidden"><img src="https://lh3.googleusercontent.com/d/1BzPXP0meaiuQb-N9kKSAj63C_b2JOBjD" alt="Saffana Aulia Putri" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-10 h-10 text-pink-400\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z\'/></svg>';">
+       </div>
+       <h3 class="text-lg font-bold text-white mb-1">Sekretaris Umum</h3>
+       <p class="text-pink-300 text-sm font-semibold mb-1">Saffana Aulia Putri</p>
+       <p class="text-pink-200 text-xs mb-3">NPP 1.3.24.05.03</p>
+       <p class="text-gray-400 text-xs leading-relaxed">Mengurus administrasi organisasi bersama bendahara dalam pengelolaan dokumen-dokumen penting, serta bertanggung jawab atas pembuatan dan pengelolaan surat dispensasi untuk keperluan anggota HMSI.</p>
+      </div><!-- Bendahara Umum -->
+      <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 card-hover text-center">
+       <div class="w-20 h-20 bg-indigo-500/20 rounded-full flex items-center justify-center mx-auto mb-4 glow-box overflow-hidden"><img src="https://lh3.googleusercontent.com/d/12qEi1jlQKN1pJ5rC_EZFymHQQot8wktJ" alt="Anggi Natalia Rachma" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-10 h-10 text-indigo-400\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z\'/></svg>';">
+       </div>
+       <h3 class="text-lg font-bold text-white mb-1">Bendahara Umum</h3>
+       <p class="text-indigo-300 text-sm font-semibold mb-1">Anggi Natalia Rachma</p>
+       <p class="text-indigo-200 text-xs mb-3">NPP 1.3.24.05.07</p>
+       <p class="text-gray-400 text-xs leading-relaxed">Mengatur dan mengontrol sirkulasi keuangan organisasi, serta mengurusi seluruh keuangan yang masuk dan keluar dari kepesertaan anggota HMSI untuk mendukung kegiatan dan program kerja himpunan.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Bidang HMSI Section -->
+   <section id="bidang" class="relative py-20 px-6">
+    <div class="section-divider mb-16"></div>
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-4">Bidang <span class="text-gradient">HMSI</span></h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto rounded-full"></div>
+      <p class="text-gray-400 mt-4 text-sm">Klik untuk melihat struktur kepengurusan</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6"><!-- Bidang PSDM -->
+      <div onclick="showBidangDetail('psdm')" class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 card-hover text-center cursor-pointer">
+       <div class="w-full aspect-square bg-indigo-500/20 rounded-xl flex items-center justify-center mb-4 glow-box overflow-hidden"><img src="https://lh3.googleusercontent.com/d/1bSEY4-lzvRxTrbMqUpipFwxEzv71x7DW" alt="Bidang PSDM" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-12 h-12 text-indigo-400\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z\'/></svg>';">
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">PSDM</h3>
+       <p class="text-gray-400 text-xs leading-relaxed">Bidang Pengembangan Sumber Daya Manusia</p>
+      </div><!-- Bidang HUMAS -->
+      <div onclick="showBidangDetail('humas')" class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 card-hover text-center cursor-pointer">
+       <div class="w-full aspect-square bg-purple-500/20 rounded-xl flex items-center justify-center mb-4 glow-box overflow-hidden"><img src="https://lh3.googleusercontent.com/d/10MSQOjJ2WYse2QElkxWu587okBEC2LDh" alt="Bidang HUMAS" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-12 h-12 text-purple-400\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z\'/></svg>';">
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">HUMAS</h3>
+       <p class="text-gray-400 text-xs leading-relaxed">Bidang Hubungan Masyarakat</p>
+      </div><!-- Bidang BEKRAF -->
+      <div onclick="showBidangDetail('bekraf')" class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 card-hover text-center cursor-pointer">
+       <div class="w-full aspect-square bg-pink-500/20 rounded-xl flex items-center justify-center mb-4 glow-box overflow-hidden"><img src="https://lh3.googleusercontent.com/d/1JAg9cra7dnemu4kuao92TYD7XZlv6cN9" alt="Bidang BEKRAF" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-12 h-12 text-pink-400\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z\'/></svg>';">
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">BEKRAF</h3>
+       <p class="text-gray-400 text-xs leading-relaxed">Bidang Ekonomi dan Kreatif</p>
+      </div><!-- Bidang BKS -->
+      <div onclick="showBidangDetail('bks')" class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 card-hover text-center cursor-pointer">
+       <div class="w-full aspect-square bg-indigo-500/20 rounded-xl flex items-center justify-center mb-4 glow-box overflow-hidden"><img src="https://lh3.googleusercontent.com/d/1HlfyzzHpXffucAiQbx7qBm4uBabTA2oi" alt="Bidang BKS" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-12 h-12 text-indigo-400\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z\'/></svg>';">
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">BKS</h3>
+       <p class="text-gray-400 text-xs leading-relaxed">Bidang Kepedulian Sosial</p>
+      </div><!-- Bidang MEDINKOM -->
+      <div onclick="showBidangDetail('medinkom')" class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 card-hover text-center cursor-pointer">
+       <div class="w-full aspect-square bg-purple-500/20 rounded-xl flex items-center justify-center mb-4 glow-box overflow-hidden"><img src="https://lh3.googleusercontent.com/d/1JsueI5oDClDKb7QLyM97jLdKKEGcZYMp" alt="Bidang MEDINKOM" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-12 h-12 text-purple-400\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z\'/></svg>';">
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">MEDINKOM</h3>
+       <p class="text-gray-400 text-xs leading-relaxed">Bidang Media Informasi dan Komunikasi</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Programs Section -->
+   <section id="program" class="relative py-20 px-6">
+    <div class="section-divider mb-16"></div>
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 id="programs-title" class="text-4xl md:text-5xl font-black text-white mb-4">Program Kerja <span class="text-gradient">Per Bidang</span></h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto rounded-full"></div>
+     </div>
+     <div class="space-y-8"><!-- Bidang PSDM -->
+      <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl border border-indigo-500/20 card-hover">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 bg-indigo-500/20 rounded-xl flex items-center justify-center glow-box">
+         <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="text-2xl font-bold text-white">PSDM</h3>
+         <p class="text-indigo-300 text-sm">Bidang Pengembangan Sumber Daya Manusia</p>
+        </div>
+       </div>
+       <div class="space-y-4">
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">MUBES (Musyawarah Besar)</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Forum tertinggi untuk evaluasi kepengurusan dan menentukan kebijakan besar serta arah organisasi HMSI.</p>
+        </div>
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">MBLB</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Kegiatan pembinaan atau pelatihan dasar untuk meningkatkan loyalitas dan jiwa organisasi anggota HMSI.</p>
+        </div>
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">Workshop</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Pelatihan pengembangan soft skill dan hard skill mahasiswa SI seperti teknologi, desain, dan kepemimpinan.</p>
+        </div>
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">Rapat Triwulan</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Rapat evaluasi setiap tiga bulan untuk memantau progres dan kinerja kepengurusan.</p>
+        </div>
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">Kaderisasi</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Proses pembinaan anggota HMSI meliputi pemilihan panitia, Mabim (masa bimbingan), dan magang untuk menyiapkan calon pengurus berkualitas.</p>
+        </div>
+       </div>
+      </div><!-- Bidang HUMAS -->
+      <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl border border-purple-500/20 card-hover">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 bg-purple-500/20 rounded-xl flex items-center justify-center glow-box">
+         <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="text-2xl font-bold text-white">HUMAS</h3>
+         <p class="text-purple-300 text-sm">Bidang Hubungan Masyarakat</p>
+        </div>
+       </div>
+       <div class="space-y-4">
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">Sosialisasi &amp; Adaptasi Maba</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Membantu mahasiswa baru mengenal lingkungan kampus, Prodi Sistem Informasi, dan Himpunan HMSI agar maba cepat beradaptasi dan merasa nyaman.</p>
+        </div>
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">Dies Natalis HMSI</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Kegiatan perayaan ulang tahun HMSI yang bertujuan menguatkan solidaritas dan menumbuhkan rasa bangga terhadap himpunan.</p>
+        </div>
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">Ulin Bareng SI</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Kegiatan rekreasi bersama mahasiswa SI untuk mempererat tali silaturahmi dan mengurangi sekat antar angkatan.</p>
+        </div>
+       </div>
+      </div><!-- Bidang BEKRAF -->
+      <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl border border-pink-500/20 card-hover">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 bg-pink-500/20 rounded-xl flex items-center justify-center glow-box">
+         <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="text-2xl font-bold text-white">BEKRAF</h3>
+         <p class="text-pink-300 text-sm">Bidang Ekonomi dan Kreatif</p>
+        </div>
+       </div>
+       <div class="space-y-4">
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">Kemeja SI</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Pengadaan kemeja khas Sistem Informasi sebagai identitas dan simbol kebanggaan mahasiswa SI.</p>
+        </div>
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">PDH SI</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Pembuatan dan pengelolaan Pakaian Dinas Harian (PDH) SI untuk menunjang kegiatan resmi HMSI.</p>
+        </div>
+       </div>
+      </div><!-- Bidang BKS -->
+      <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl border border-indigo-500/20 card-hover">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 bg-indigo-500/20 rounded-xl flex items-center justify-center glow-box">
+         <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="text-2xl font-bold text-white">BKS</h3>
+         <p class="text-indigo-300 text-sm">Bidang Kepedulian Sosial</p>
+        </div>
+       </div>
+       <div class="space-y-4">
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">Memperbaiki Aspek Sosial Masyarakat</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Kegiatan sosial yang menumbuhkan kepedulian mahasiswa terhadap lingkungan dan masyarakat sekitar.</p>
+        </div>
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">SI Berbagi (2× dalam 1 periode)</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Program berbagi dalam bentuk bantuan atau kegiatan sosial yang dilaksanakan dua kali selama satu periode kepengurusan.</p>
+        </div>
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">SI Peduli (Bulan Ramadan)</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Kegiatan sosial khusus di bulan Ramadan sebagai bentuk empati dan kepedulian HMSI.</p>
+        </div>
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">Baksos &amp; Bukber Anak Panti</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Bakti sosial dan buka puasa bersama anak panti untuk mempererat hubungan sosial serta menumbuhkan rasa kemanusiaan.</p>
+        </div>
+       </div>
+      </div><!-- Bidang MEDINKOM -->
+      <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl border border-purple-500/20 card-hover">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 bg-purple-500/20 rounded-xl flex items-center justify-center glow-box">
+         <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="text-2xl font-bold text-white">MEDINKOM</h3>
+         <p class="text-purple-300 text-sm">Bidang Media Informasi dan Komunikasi</p>
+        </div>
+       </div>
+       <div class="space-y-4">
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">SI Post</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Program publikasi konten rutin di media sosial HMSI yang berisi edukasi seputar Sistem Informasi dan motivasi untuk mahasiswa SI. Tujuannya membangun citra HMSI sebagai himpunan yang aktif dan bermanfaat.</p>
+        </div>
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">SI Now, SI Info, SI Tips</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Konten informatif dan ringan: SI Now (info terkini seputar SI &amp; HMSI), SI Info (pengumuman penting, event, atau berita kampus), dan SI Tips (tips kuliah, teknologi, dan pengembangan diri). Fokus pada branding positif HMSI di mata publik.</p>
+        </div>
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">Publikasi dan Dokumentasi</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Mengelola dokumentasi foto/video setiap kegiatan HMSI serta mempublikasikannya di media sosial sebagai arsip dan bukti kegiatan.</p>
+        </div>
+        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+         <h4 class="text-lg font-bold text-white mb-2">SI Paling Interaksi</h4>
+         <p class="text-gray-400 text-sm leading-relaxed">Program untuk meningkatkan engagement media sosial HMSI melalui konten interaktif seperti polling, QnA, challenge, atau kuis.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- PROTEKSI Section -->
+   <section id="proteksi" class="relative py-20 px-6">
+    <div class="section-divider mb-16"></div>
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12">
+      <div class="w-16 h-16 bg-pink-500/20 rounded-xl flex items-center justify-center mx-auto mb-4 glow-box">
+       <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+       </svg>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-2"><span class="text-gradient">PROTEKSI</span></h2>
+      <p class="text-gray-400 text-base mb-2">Program Orientasi Teknik Sistem Informasi</p>
+      <div class="w-24 h-1 bg-gradient-to-r from-pink-500 to-purple-500 mx-auto rounded-full"></div>
+     </div><!-- Info Box -->
+     <div class="bg-gradient-to-r from-pink-500/10 to-purple-500/10 border border-pink-500/20 rounded-2xl p-6 glow-box mb-12 max-w-4xl mx-auto">
+      <div class="flex items-start gap-4">
+       <svg class="w-6 h-6 text-pink-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg>
+       <div>
+        <h4 class="text-white font-bold text-lg mb-2">Tentang PROTEKSI</h4>
+        <p class="text-gray-300 text-sm leading-relaxed">PROTEKSI (Program Orientasi Teknik Sistem Informasi) adalah program kaderisasi yang dirancang khusus untuk mahasiswa baru Program Studi Sistem Informasi. Melalui rangkaian kegiatan yang terstruktur, PROTEKSI bertujuan memperkenalkan mahasiswa baru kepada lingkungan akademik, organisasi HMSI, serta membangun karakter dan soft skills yang diperlukan selama perkuliahan.</p>
+       </div>
+      </div>
+     </div><!-- Rangkaian Cards -->
+     <div class="grid md:grid-cols-3 gap-6"><!-- Rangkaian 1 -->
+      <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 card-hover">
+       <div class="w-16 h-16 bg-pink-500/20 rounded-xl flex items-center justify-center mx-auto mb-4 glow-box">
+        <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-3 text-center">Rangkaian 1</h3>
+       <p class="text-gray-300 text-xs leading-relaxed">Pengenalan dan orientasi awal untuk mahasiswa baru. Materi meliputi pengenalan Sistem Informasi, sejarah HMSI, etika dan profesi, kepemimpinan, serta Techno Spirit untuk menanamkan semangat teknologi dan inovasi.</p>
+      </div><!-- Rangkaian 2 -->
+      <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 card-hover">
+       <div class="w-16 h-16 bg-purple-500/20 rounded-xl flex items-center justify-center mx-auto mb-4 glow-box">
+        <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-3 text-center">Rangkaian 2</h3>
+       <p class="text-gray-300 text-xs leading-relaxed">Pendalaman materi organisasi dan tata kelola HMSI. Materi meliputi Peraturan Pokok Administrasi, produk hukum, teknik persidangan, dan Permikomnas untuk mengenal jejaring organisasi mahasiswa tingkat nasional.</p>
+      </div><!-- Rangkaian Puncak -->
+      <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 card-hover">
+       <div class="w-16 h-16 bg-indigo-500/20 rounded-xl flex items-center justify-center mx-auto mb-4 glow-box">
+        <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-3 text-center">Rangkaian Puncak</h3>
+       <p class="text-gray-300 text-xs leading-relaxed">Puncak acara PROTEKSI dengan evaluasi materi rangkaian 1 dan 2. Pengenalan mendalam bidang-bidang HMSI (PSDM, HUMAS, BEKRAF, BKS, MEDINKOM). Ditutup dengan games dan kegiatan outdoor yang mempererat kebersamaan.</p>
+      </div>
+     </div><!-- Dokumentasi Section -->
+     <div class="mt-16">
+      <div class="text-center mb-12">
+       <h3 class="text-3xl md:text-4xl font-black text-white mb-2">Dokumentasi <span class="text-gradient">PROTEKSI</span></h3>
+       <p class="text-gray-400 text-lg">Foto kegiatan Rangkaian PROTEKSI</p>
+       <div class="w-24 h-1 bg-gradient-to-r from-pink-500 to-purple-500 mx-auto rounded-full mt-4"></div>
+      </div><!-- Photo Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Photo 1 -->
+       <div class="bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/10 card-hover">
+        <div class="aspect-video bg-gradient-to-br from-pink-500/20 to-purple-500/20 rounded-xl overflow-hidden mb-4"><img src="https://lh3.googleusercontent.com/d/1fE1-QDcIVnCUVzXD8WcsV452lQWD1cl1" alt="Dokumentasi PROTEKSI 1" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center\'><svg class=\'w-16 h-16 text-pink-400\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z\'/></svg></div>';">
+        </div>
+        <p class="text-gray-300 text-sm text-center font-semibold">Dokumentasi PROTEKSI #1</p>
+       </div><!-- Photo 2 -->
+       <div class="bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/10 card-hover">
+        <div class="aspect-video bg-gradient-to-br from-purple-500/20 to-indigo-500/20 rounded-xl overflow-hidden mb-4"><img src="https://lh3.googleusercontent.com/d/1aZWVo3rSPcWrWafbWVFulBzr3T373umE" alt="Dokumentasi PROTEKSI 2" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center\'><svg class=\'w-16 h-16 text-purple-400\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z\'/></svg></div>';">
+        </div>
+        <p class="text-gray-300 text-sm text-center font-semibold">Dokumentasi PROTEKSI #2</p>
+       </div><!-- Photo 3 -->
+       <div class="bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/10 card-hover">
+        <div class="aspect-video bg-gradient-to-br from-indigo-500/20 to-blue-500/20 rounded-xl overflow-hidden mb-4"><img src="https://lh3.googleusercontent.com/d/1NXR79SxT0PbbtegLzwjr6r6t9O-sBQFG" alt="Dokumentasi PROTEKSI 3" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center\'><svg class=\'w-16 h-16 text-indigo-400\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z\'/></svg></div>';">
+        </div>
+        <p class="text-gray-300 text-sm text-center font-semibold">Dokumentasi PROTEKSI #3</p>
+       </div><!-- Photo 4 -->
+       <div class="bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/10 card-hover">
+        <div class="aspect-video bg-gradient-to-br from-pink-500/20 to-purple-500/20 rounded-xl overflow-hidden mb-4"><img src="https://lh3.googleusercontent.com/d/10NJZghwCUFBqraWHdYc2lUwx0Xs3KFjP" alt="Dokumentasi PROTEKSI 4" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center\'><svg class=\'w-16 h-16 text-pink-400\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z\'/></svg></div>';">
+        </div>
+        <p class="text-gray-300 text-sm text-center font-semibold">Dokumentasi PROTEKSI #4</p>
+       </div><!-- Photo 5 -->
+       <div class="bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/10 card-hover">
+        <div class="aspect-video bg-gradient-to-br from-purple-500/20 to-indigo-500/20 rounded-xl overflow-hidden mb-4"><img src="https://lh3.googleusercontent.com/d/1Loco_N1103mmdz267-JTWx-REiNY7t9w" alt="Dokumentasi PROTEKSI 5" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center\'><svg class=\'w-16 h-16 text-purple-400\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z\'/></svg></div>';">
+        </div>
+        <p class="text-gray-300 text-sm text-center font-semibold">Dokumentasi PROTEKSI #5</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Modal Detail Bidang -->
+   <div id="bidangModal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4">
+    <div onclick="closeBidangModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl border border-white/10 glow-box max-w-4xl w-full max-h-[90vh] overflow-y-auto p-8"><button onclick="closeBidangModal()" class="absolute top-6 right-6 w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors">
+      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+     <div id="modalContent" class="space-y-8"><!-- Content will be inserted here -->
+     </div>
+    </div>
+   </div><!-- Contact Section -->
+   <section id="kontak" class="relative py-20 px-6">
+    <div class="section-divider mb-16"></div>
+    <div class="max-w-4xl mx-auto text-center">
+     <h2 id="contact-title" class="text-4xl md:text-5xl font-black text-white mb-4"><span class="text-gradient">Hubungi Kami</span></h2>
+     <div class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto rounded-full mb-10"></div>
+     <div class="bg-white/5 backdrop-blur-sm p-10 rounded-2xl border border-white/10 glow-box">
+      <div class="grid md:grid-cols-3 gap-8">
+       <div class="text-center">
+        <div class="w-16 h-16 bg-indigo-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+         <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+         </svg>
+        </div>
+        <h4 class="text-white font-bold mb-2">Email</h4>
+        <p class="text-gray-400 text-sm">hmsi.usbypkp@gmail.com</p>
+       </div>
+       <div class="text-center">
+        <div class="w-16 h-16 bg-purple-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+         <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+         </svg>
+        </div>
+        <h4 class="text-white font-bold mb-2">Lokasi</h4>
+        <p class="text-gray-400 text-sm leading-relaxed">Jl. PHH Mustopa No 68<br>
+         Bandung 40124<br>
+         Student Center Lt.3</p>
+       </div>
+       <div class="text-center">
+        <div class="w-16 h-16 bg-pink-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+         <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+         </svg>
+        </div>
+        <h4 class="text-white font-bold mb-2">Sosial Media</h4>
+        <p class="text-gray-400 text-sm">@hmsi_usbypkp</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="relative py-8 px-6 border-t border-white/10">
+    <div class="max-w-6xl mx-auto text-center">
+     <p id="footer-text" class="text-gray-400">© 2026 HMSI. All rights reserved.</p>
+    </div>
+   </footer>
   </div>
+  <script>
+    const defaultConfig = {
+      background_color: '#1e0a3c',
+      surface_color: '#4c1d95',
+      text_color: '#ffffff',
+      primary_action_color: '#a855f7',
+      secondary_action_color: '#c084fc',
+      font_family: 'Montserrat',
+      font_size: 16,
+      organization_name: 'HMSI',
+      organization_tagline: 'Universitas Sangga Buana YPKP Bandung',
+      hero_title: 'HIMPUNAN MAHASISWA SISTEM INFORMASI',
+      hero_subtitle: 'Mahasiswa sistem informasi yang kolaboratif dan inovatif',
+      about_title: 'Tentang HMSI',
+      about_description: 'HMSI atau Himpunan Mahasiswa Sistem Informasi Universitas Sangga Buana YPKP adalah organisasi kemahasiswaan yang berfungsi sebagai wadah untuk menampung aspirasi, mengembangkan potensi, dan mempererat solidaritas antar mahasiswa program studi Sistem Informasi. Selaras dengan kurikulum perkuliahan yang menggabungkan teknologi dan bisnis, HMSI aktif menyelenggarakan berbagai kegiatan positif seperti seminar pengembangan skill digital, lokakarya teknologi, hingga aksi sosial untuk masyarakat. Melalui organisasi ini, mahasiswa tidak hanya belajar teori di kelas, tetapi juga berlatih kepemimpinan dan kerja sama tim guna mencetak lulusan yang berkualitas, berdaya saing global, dan siap menjadi talenta digital masa depan sesuai dengan visi program studi.',
+      programs_title: 'Program Kerja',
+      program1_title: 'Pelatihan Teknologi',
+      program2_title: 'Kompetisi IT',
+      program3_title: 'Seminar Nasional',
+      contact_title: 'Hubungi Kami',
+      footer_text: '© 2026 HMSI. All rights reserved.'
+    };
 
-  <ul>
-    <li><a href="#tentang">Tentang HMSI</a></li>
-    <li><a href="#bidang">Bidang HMSI</a></li>
-  </ul>
-</nav>
-</header>
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      const baseFontStack = 'sans-serif';
+      
+      // Apply font family
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      
+      // Apply colors
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+      
+      document.getElementById('app-wrapper').style.background = `linear-gradient(135deg, ${bgColor} 0%, #2d0f5a 25%, ${surfaceColor} 50%, #5b21b6 75%, #6b21a8 100%)`;
+      
+      // Apply text content
+      document.getElementById('nav-name').textContent = config.organization_name || defaultConfig.organization_name;
+      document.getElementById('nav-tagline').textContent = config.organization_tagline || defaultConfig.organization_tagline;
+      document.getElementById('hero-title').innerHTML = `<span class="text-gradient">${config.hero_title || defaultConfig.hero_title}</span>`;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('about-title').innerHTML = `${(config.about_title || defaultConfig.about_title).split(' ')[0]} <span class="text-gradient">${(config.about_title || defaultConfig.about_title).split(' ').slice(1).join(' ')}</span>`;
+      document.getElementById('about-description').textContent = config.about_description || defaultConfig.about_description;
+      document.getElementById('programs-title').innerHTML = `${(config.programs_title || defaultConfig.programs_title).split(' ')[0]} <span class="text-gradient">${(config.programs_title || defaultConfig.programs_title).split(' ').slice(1).join(' ')}</span>`;
+      document.getElementById('program1-title').textContent = config.program1_title || defaultConfig.program1_title;
+      document.getElementById('program2-title').textContent = config.program2_title || defaultConfig.program2_title;
+      document.getElementById('program3-title').textContent = config.program3_title || defaultConfig.program3_title;
+      document.getElementById('contact-title').innerHTML = `<span class="text-gradient">${config.contact_title || defaultConfig.contact_title}</span>`;
+      document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+      
+      // Apply font sizing
+      document.getElementById('hero-title').style.fontSize = `${baseSize * 3}px`;
+      document.getElementById('hero-subtitle').style.fontSize = `${baseSize * 1.25}px`;
+      document.getElementById('about-title').style.fontSize = `${baseSize * 2.5}px`;
+      document.getElementById('programs-title').style.fontSize = `${baseSize * 2.5}px`;
+      document.getElementById('contact-title').style.fontSize = `${baseSize * 2.5}px`;
+    }
 
-<div class="hero">
-  <img src="logo-hmsi.png" alt="Logo HMSI" class="logo-hero">
-  <h1>HIMPUNAN MAHASISWA<br>SISTEM INFORMASI</h1>
-  <p>Mahasiswa sistem informasi yang kolaboratif dan inovatif</p>
-</div>
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                window.elementSdk.config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                window.elementSdk.config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                window.elementSdk.config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                window.elementSdk.config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                window.elementSdk.config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              window.elementSdk.config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              window.elementSdk.config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['organization_name', config.organization_name || defaultConfig.organization_name],
+          ['organization_tagline', config.organization_tagline || defaultConfig.organization_tagline],
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+          ['about_title', config.about_title || defaultConfig.about_title],
+          ['about_description', config.about_description || defaultConfig.about_description],
+          ['programs_title', config.programs_title || defaultConfig.programs_title],
+          ['program1_title', config.program1_title || defaultConfig.program1_title],
+          ['program2_title', config.program2_title || defaultConfig.program2_title],
+          ['program3_title', config.program3_title || defaultConfig.program3_title],
+          ['contact_title', config.contact_title || defaultConfig.contact_title],
+          ['footer_text', config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
 
-<section id="tentang">
-<h2>Tentang HMSI</h2>
-<p style="text-align:center;max-width:700px;margin:auto;">
-HMSI merupakan organisasi mahasiswa yang menjadi wadah pengembangan
-akademik, kepemimpinan, dan inovasi mahasiswa Sistem Informasi.
-</p>
-</section>
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
 
-<section id="bidang">
-<h2>Bidang HMSI</h2>
-<div class="grid">
-  <div class="card" data-bidang="PSDM">
-    <h3>PSDM</h3>
-    <p>Pengembangan Sumber Daya Mahasiswa</p>
-  </div>
-  <div class="card" data-bidang="HUMAS">
-    <h3>HUMAS</h3>
-    <p>Hubungan Masyarakat</p>
-  </div>
-  <div class="card" data-bidang="LITBANG">
-    <h3>LITBANG</h3>
-    <p>Penelitian & Pengembangan</p>
-  </div>
-</div>
-</section>
+    // Data struktur bidang
+    const bidangData = {
+      psdm: {
+        name: 'Bidang PSDM',
+        fullName: 'Bidang Pengembangan Sumber Daya Manusia',
+        color: 'indigo',
+        bidangPhoto: 'https://lh3.googleusercontent.com/d/1bSEY4-lzvRxTrbMqUpipFwxEzv71x7DW',
+        kepalaBidang: { name: 'Fitrianing Rahayu', npp: 'NPP 1.3.24.05.12' },
+        subBidang: [
+          {
+            name: 'Sub Bidang Kaderisasi',
+            kepala: { name: 'Sandika Rangga', npp: 'NPP 1.3.23.04.01' },
+            staff: [
+              { name: 'Dinggorang Otto Geisler T.', npp: 'NPP 1.3.24.05.13' }
+            ]
+          },
+          {
+            name: 'Sub Bidang Rumah Tangga',
+            kepala: { name: 'Fanya Silviani Putri', npp: 'NPP 1.3.23.04.05' },
+            staff: [
+              { name: 'Siti Nurkholisoh', npp: 'NPP 1.3.24.05.02' }
+            ]
+          },
+          {
+            name: 'Sub Bidang Pendidikan',
+            kepala: { name: 'Indra Nazru', npp: 'NPP 1.3.24.05.01' },
+            staff: [
+              { name: 'Arya Wangsa G.P', npp: 'NPP 1.3.23.04.23' }
+            ]
+          }
+        ]
+      },
+      humas: {
+        name: 'Bidang HUMAS',
+        fullName: 'Bidang Hubungan Masyarakat',
+        color: 'purple',
+        bidangPhoto: 'https://lh3.googleusercontent.com/d/10MSQOjJ2WYse2QElkxWu587okBEC2LDh',
+        kepalaBidang: { name: 'Rangga Febriansyah', npp: 'NPP 1.3.23.04.03' },
+        subBidang: [
+          {
+            name: 'Sub Bidang Internal',
+            kepala: { name: 'Gilham Arda Sena', npp: 'NPP 1.3.23.04.15' },
+            staff: [
+              { name: 'Muhammad Rama Wijaya', npp: 'NPP 1.3.24.05.06' },
+              { name: 'Muchamad Rizky Nur Fariza', npp: 'NPP 1.3.24.05.16' },
+              { name: 'Farhan Musyaffa Jundulloh', npp: 'NPP 1.3.23.04.18' }
+            ]
+          },
+          {
+            name: 'Sub Bidang Eksternal',
+            kepala: { name: 'Arij Maulana Achmad', npp: 'NPP 1.3.24.05.11' },
+            staff: [
+              { name: 'Awang Sofrianda', npp: 'NPP 1.3.23.04.16' },
+              { name: 'Marsa Raihhadatul', npp: 'NPP 1.3.24.05.18' },
+              { name: 'Adrian Fahriza Rahadian', npp: 'NPP 1.3.23.04.19' },
+              { name: 'Aldi Surya Putra', npp: 'NPP 1.3.24.05.19' }
+            ]
+          }
+        ]
+      },
+      bekraf: {
+        name: 'Bidang BEKRAF',
+        fullName: 'Bidang Ekonomi dan Kreatif',
+        color: 'pink',
+        bidangPhoto: 'https://lh3.googleusercontent.com/d/1JAg9cra7dnemu4kuao92TYD7XZlv6cN9',
+        kepalaBidang: { name: 'Muhammad Rizky Hidayatullah', npp: 'NPP 1.3.24.05.04' },
+        subBidang: [
+          {
+            name: 'Sub Bidang Kreatif',
+            kepala: { name: 'Muhammad Rizky Oktarubbi', npp: 'NPP 1.3.23.04.09' },
+            staff: [
+              { name: 'Farhan Fadillah', npp: 'NPP 1.3.23.04.25' },
+              { name: 'Raffa Fajar Islami', npp: 'NPP 1.3.24.05.15' }
+            ]
+          },
+          {
+            name: 'Sub Bidang Ekonomi',
+            kepala: { name: 'Delia Zahra Nurpadila', npp: 'NPP 1.3.23.04.07' },
+            staff: [
+              { name: 'Muhamad Fachry Firdaus', npp: 'NPP 1.3.24.05.15' },
+              { name: 'Rega Sabrina Fatmawati', npp: 'NPP 1.3.24.05.20' }
+            ]
+          }
+        ]
+      },
+      bks: {
+        name: 'Bidang BKS',
+        fullName: 'Bidang Kepedulian Sosial',
+        color: 'indigo',
+        bidangPhoto: 'https://lh3.googleusercontent.com/d/1HlfyzzHpXffucAiQbx7qBm4uBabTA2oi',
+        kepalaBidang: { name: 'Arifin Noor Sya\'ban Iqbal', npp: 'NPP 1.3.23.04.11' },
+        kepalaSubBidang: null,
+        staff: [
+          { name: 'Firyal Salsabila A', npp: 'NPP 1.3.04.20' },
+          { name: 'Mochamad Athian Fadly', npp: 'NPP 1.3.24.05.23' },
+          { name: 'Gidion Ladimo', npp: 'NPP 1.3.24.05.17' },
+          { name: 'Rifan Muhamad Supriatna', npp: 'NPP 1.3.23.04.24' },
+          { name: 'Dimas Nugraha', npp: 'NPP 1.3.24.05.22' },
+          { name: 'Marshal Rifaldhi Matin', npp: 'NPP 1.3.23.04.17' }
+        ]
+      },
+      medinkom: {
+        name: 'Bidang MEDINKOM',
+        fullName: 'Bidang Media Informasi dan Komunikasi',
+        color: 'purple',
+        bidangPhoto: 'https://lh3.googleusercontent.com/d/1JsueI5oDClDKb7QLyM97jLdKKEGcZYMp',
+        kepalaBidang: { name: 'Muhammad Gilar Reza P', npp: 'NPP 1.3.24.05.10' },
+        kepalaSubBidang: null,
+        staff: [
+          { name: 'Syachrani H.C', npp: 'NPP 1.3.23.04.08' },
+          { name: 'Utari Dewi Apriliani', npp: 'NPP 1.3.23.04.13' },
+          { name: 'Kesha Ralfa S', npp: 'NPP 1.3.24.05.09' },
+          { name: 'Azhar Didan', npp: 'NPP 1.3.23.04.14' },
+          { name: 'Irwan Yunas', npp: 'NPP 1.3.24.05.08' }
+        ]
+      }
+    };
 
-<div class="modal" id="modal">
-  <div class="modal-box">
-    <h3 id="modalTitle"></h3>
-    <p id="modalDesc"></p>
-    <button id="closeBtn">Tutup</button>
-  </div>
-</div>
+    function showBidangDetail(bidangKey) {
+      const bidang = bidangData[bidangKey];
+      if (!bidang) return;
 
-<footer>
-© 2026 HMSI
-</footer>
+      const modal = document.getElementById('bidangModal');
+      const modalContent = document.getElementById('modalContent');
 
-<script>
-const modal=document.getElementById("modal");
-const modalTitle=document.getElementById("modalTitle");
-const modalDesc=document.getElementById("modalDesc");
-const closeBtn=document.getElementById("closeBtn");
+      let contentHTML = '';
 
-const data={
-  PSDM:"Fokus pada pengembangan kualitas dan kapasitas mahasiswa.",
-  HUMAS:"Menjalin hubungan internal dan eksternal organisasi.",
-  LITBANG:"Mengembangkan penelitian dan inovasi mahasiswa."
-};
+      // Check if bidang has subBidang structure (PSDM, HUMAS, BEKRAF)
+      if (bidang.subBidang && bidang.subBidang.length > 0) {
+        let subBidangSections = bidang.subBidang.map(sub => {
+          let staffHTML = sub.staff.map(s => `
+            <div class="bg-white/5 p-3 rounded-lg border border-white/10">
+              <p class="text-white font-semibold text-sm">${s.name}</p>
+              <p class="text-${bidang.color}-300 text-xs">${s.npp}</p>
+            </div>
+          `).join('');
 
-document.querySelectorAll(".card").forEach(card=>{
-  card.onclick=()=>{
-    const k=card.dataset.bidang;
-    modalTitle.textContent=k;
-    modalDesc.textContent=data[k];
-    modal.classList.add("active");
-  }
-});
+          return `
+            <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+              <h4 class="text-lg font-bold text-${bidang.color}-400 mb-4">${sub.name}</h4>
+              <div class="space-y-3">
+                <div class="bg-white/10 p-4 rounded-lg border border-${bidang.color}-500/30">
+                  <p class="text-xs text-gray-400 mb-1">Kepala Sub Bidang</p>
+                  <p class="text-white font-bold">${sub.kepala.name}</p>
+                  <p class="text-${bidang.color}-300 text-sm">${sub.kepala.npp}</p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-2">Staff</p>
+                  ${staffHTML}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
 
-closeBtn.onclick=()=>modal.classList.remove("active");
-</script>
+        contentHTML = `
+          <div class="text-center mb-8">
+            <h2 class="text-3xl md:text-4xl font-black text-white mb-2">${bidang.name}</h2>
+            <p class="text-${bidang.color}-400 text-lg">${bidang.fullName}</p>
+            <div class="w-24 h-1 bg-gradient-to-r from-${bidang.color}-500 to-purple-500 mx-auto rounded-full mt-4"></div>
+          </div>
 
-</body>
+          ${bidang.bidangPhoto ? `
+            <div class="mb-8 flex justify-center">
+              <div class="w-80 h-80 bg-${bidang.color}-500/20 rounded-xl flex items-center justify-center glow-box overflow-hidden">
+                <img src="${bidang.bidangPhoto}" alt="${bidang.name}" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<svg class=\\'w-16 h-16 text-${bidang.color}-400\\' fill=\\'none\\' stroke=\\'currentColor\\' viewBox=\\'0 0 24 24\\'><path stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\' stroke-width=\\'2\\' d=\\'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4\\'/></svg>';">
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="mb-8">
+            <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 bg-${bidang.color}-500 rounded-full"></span>
+              Kepala Bidang
+            </h3>
+            <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+              <p class="text-white font-bold text-lg">${bidang.kepalaBidang.name}</p>
+              <p class="text-${bidang.color}-300">${bidang.kepalaBidang.npp}</p>
+            </div>
+          </div>
+
+          <div>
+
+          <div>
+            <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 bg-${bidang.color}-500 rounded-full"></span>
+              Sub Bidang
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              ${subBidangSections}
+            </div>
+          </div>
+        `;
+      } else {
+        // For bidang without subBidang (BKS, MEDINKOM)
+        let staffHTML = bidang.staff.map(s => `
+          <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+            <p class="text-white font-semibold">${s.name}</p>
+            <p class="text-${bidang.color}-300 text-sm">${s.npp}</p>
+          </div>
+        `).join('');
+
+        contentHTML = `
+          <div class="text-center mb-8">
+            <h2 class="text-3xl md:text-4xl font-black text-white mb-2">${bidang.name}</h2>
+            <p class="text-${bidang.color}-400 text-lg">${bidang.fullName}</p>
+            <div class="w-24 h-1 bg-gradient-to-r from-${bidang.color}-500 to-purple-500 mx-auto rounded-full mt-4"></div>
+          </div>
+
+          ${bidang.bidangPhoto ? `
+            <div class="mb-8 flex justify-center">
+              <div class="w-80 h-80 bg-${bidang.color}-500/20 rounded-xl flex items-center justify-center glow-box overflow-hidden">
+                <img src="${bidang.bidangPhoto}" alt="${bidang.name}" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none'; this.parentElement.innerHTML='<svg class=\\'w-16 h-16 text-${bidang.color}-400\\' fill=\\'none\\' stroke=\\'currentColor\\' viewBox=\\'0 0 24 24\\'><path stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\' stroke-width=\\'2\\' d=\\'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4\\'/></svg>';">
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="mb-8">
+            <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 bg-${bidang.color}-500 rounded-full"></span>
+              Kepala Bidang
+            </h3>
+            <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+              <p class="text-white font-bold text-lg">${bidang.kepalaBidang.name}</p>
+              <p class="text-${bidang.color}-300">${bidang.kepalaBidang.npp}</p>
+            </div>
+          </div>
+
+          <div>
+
+          <div>
+            <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 bg-${bidang.color}-500 rounded-full"></span>
+              Staff
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              ${staffHTML}
+            </div>
+          </div>
+        `;
+      }
+
+      modalContent.innerHTML = contentHTML;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBidangModal() {
+      const modal = document.getElementById('bidangModal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c68fe94b455f4ec',t:'MTc2OTg2MDI1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
-
