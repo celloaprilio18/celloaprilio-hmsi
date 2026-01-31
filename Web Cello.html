@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HMSI – Himpunan Mahasiswa Sistem Informasi</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#0b1220;
+  color:#e5e7eb;
+}
+
+/* ===== NAVBAR ===== */
+header{
+  position:sticky;
+  top:0;
+  background:rgba(11,18,32,.95);
+  backdrop-filter:blur(10px);
+  z-index:100;
+}
+
+nav{
+  max-width:1200px;
+  margin:auto;
+  padding:1rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+}
+
+.brand img{
+  width:42px;
+  height:42px;
+}
+
+.logo-svg{
+  width:42px;
+  height:42px;
+}
+
+.brand-text{
+  font-size:.9rem;
+  line-height:1.2;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:1.5rem;
+}
+
+nav a{
+  color:#e5e7eb;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:90vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:
+    radial-gradient(circle at left,#4f46e533,transparent 60%),
+    radial-gradient(circle at right,#ec489933,transparent 60%),
+    linear-gradient(180deg,#0b1220,#020617);
+}
+
+.logo-hero{
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  background:#fff;
+  padding:20px;
+  margin-bottom:2rem;
+}
+
+.hero h1{
+  font-size:3rem;
+  font-weight:800;
+  background:linear-gradient(90deg,#6366f1,#ec4899);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  margin-top:1rem;
+  font-size:1.1rem;
+  color:#cbd5f5;
+}
+
+/* ===== SECTION ===== */
+section{
+  max-width:1100px;
+  margin:auto;
+  padding:4rem 1rem;
+}
+
+section h2{
+  text-align:center;
+  margin-bottom:2rem;
+  font-size:2rem;
+}
+
+/* ===== BIDANG ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.5rem;
+}
+
+.card{
+  background:#020617;
+  padding:1.5rem;
+  border-radius:16px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+}
+
+/* ===== MODAL ===== */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal.active{
+  display:flex;
+}
+
+.modal-box{
+  background:#020617;
+  padding:2rem;
+  border-radius:16px;
+  width:90%;
+  max-width:500px;
+}
+
+.modal-box button{
+  margin-top:1.5rem;
+  padding:.6rem 1.2rem;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  padding:2rem;
+  color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <div class="brand">
+    <svg viewBox="0 0 100 100" class="logo-svg">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="#1e40af" stroke-width="8"/>
+      <text x="50" y="60" font-size="50" font-weight="bold" text-anchor="middle" fill="#fbbf24">H</text>
+    </svg>
+    <div class="brand-text">
+      <strong>HMSI</strong><br>
+      Universitas Sangga Buana YPKP Bandung
+    </div>
+  </div>
+
+  <ul>
+    <li><a href="#tentang">Tentang HMSI</a></li>
+    <li><a href="#bidang">Bidang HMSI</a></li>
+  </ul>
+</nav>
+</header>
+
+<div class="hero">
+  <img src="logo-hmsi.png" alt="Logo HMSI" class="logo-hero">
+  <h1>HIMPUNAN MAHASISWA<br>SISTEM INFORMASI</h1>
+  <p>Mahasiswa sistem informasi yang kolaboratif dan inovatif</p>
+</div>
+
+<section id="tentang">
+<h2>Tentang HMSI</h2>
+<p style="text-align:center;max-width:700px;margin:auto;">
+HMSI merupakan organisasi mahasiswa yang menjadi wadah pengembangan
+akademik, kepemimpinan, dan inovasi mahasiswa Sistem Informasi.
+</p>
+</section>
+
+<section id="bidang">
+<h2>Bidang HMSI</h2>
+<div class="grid">
+  <div class="card" data-bidang="PSDM">
+    <h3>PSDM</h3>
+    <p>Pengembangan Sumber Daya Mahasiswa</p>
+  </div>
+  <div class="card" data-bidang="HUMAS">
+    <h3>HUMAS</h3>
+    <p>Hubungan Masyarakat</p>
+  </div>
+  <div class="card" data-bidang="LITBANG">
+    <h3>LITBANG</h3>
+    <p>Penelitian & Pengembangan</p>
+  </div>
+</div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <button id="closeBtn">Tutup</button>
+  </div>
+</div>
+
+<footer>
+© 2026 HMSI
+</footer>
+
+<script>
+const modal=document.getElementById("modal");
+const modalTitle=document.getElementById("modalTitle");
+const modalDesc=document.getElementById("modalDesc");
+const closeBtn=document.getElementById("closeBtn");
+
+const data={
+  PSDM:"Fokus pada pengembangan kualitas dan kapasitas mahasiswa.",
+  HUMAS:"Menjalin hubungan internal dan eksternal organisasi.",
+  LITBANG:"Mengembangkan penelitian dan inovasi mahasiswa."
+};
+
+document.querySelectorAll(".card").forEach(card=>{
+  card.onclick=()=>{
+    const k=card.dataset.bidang;
+    modalTitle.textContent=k;
+    modalDesc.textContent=data[k];
+    modal.classList.add("active");
+  }
+});
+
+closeBtn.onclick=()=>modal.classList.remove("active");
+</script>
+
+</body>
+</html>
